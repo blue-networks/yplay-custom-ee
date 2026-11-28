@@ -14,7 +14,7 @@ collections:
     source: https://galaxy.ansible.com
   - name: https://github.com/jahknem/nokia.isam.git
     type: git
-    # 1.0.0 + offline removal rendering + targeted gathering + auto-created defaults.
-    version: "d96dd88413f53065303f222085c4a023b2185825"
+    # Published release 1.0.0 (tag 1.0.0, commit f4eb5b55).
+    version: "1.0.0"
   - name: netbox.netbox
     version: "3.14.0"
