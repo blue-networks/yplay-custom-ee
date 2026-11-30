@@ -1,14 +1,14 @@
 # Minimal collection-only rollout; retain the tested production Python/transport stack.
 # Base: tested runtime from tag 628f43b; only the Nokia collection changes.
-# Collection: published release nokia.isam 1.1.0 (tag 1.1.0, commit 818a1c38); the
+# Collection: published release nokia.isam 1.2.0 (tag 1.2.0, commit c42acb45); the
 # archive is the release asset, verified against its published SHA-256.
 FROM ghcr.io/blue-networks/yplay-custom-ee@sha256:fca8cb456849cf3c14b4d8f7e008be219b812a6fb9612ccee202c085a128fff9
 USER 0
-LABEL io.blue-networks.nokia-isam.version="1.1.0" \
-      io.blue-networks.nokia-isam.revision="818a1c3867be1f3a4413fde9c91a11499ca09951"
-COPY nokia-isam-1.1.0.tar.gz nokia-isam-1.1.0.tar.gz.sha256 /tmp/
+LABEL io.blue-networks.nokia-isam.version="1.2.0" \
+      io.blue-networks.nokia-isam.revision="c42acb459db676df481d570c395c0b66c48ed8dc"
+COPY nokia-isam-1.2.0.tar.gz nokia-isam-1.2.0.tar.gz.sha256 /tmp/
 RUN cd /tmp && \
-    sha256sum --check nokia-isam-1.1.0.tar.gz.sha256 && \
-    HOME=/tmp ansible-galaxy collection install /tmp/nokia-isam-1.1.0.tar.gz --force --no-deps -p /usr/share/ansible/collections && \
-    rm /tmp/nokia-isam-1.1.0.tar.gz /tmp/nokia-isam-1.1.0.tar.gz.sha256
+    sha256sum --check nokia-isam-1.2.0.tar.gz.sha256 && \
+    HOME=/tmp ansible-galaxy collection install /tmp/nokia-isam-1.2.0.tar.gz --force --no-deps -p /usr/share/ansible/collections && \
+    rm /tmp/nokia-isam-1.2.0.tar.gz /tmp/nokia-isam-1.2.0.tar.gz.sha256
 USER 1000
