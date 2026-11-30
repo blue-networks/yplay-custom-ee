@@ -22,19 +22,20 @@ After publishing, update the AWX Execution Environment image to the new tag. The
 Yplay Customer Reconcile v2 templates use the registered Yplay EE, which is
 currently pinned to a commit-specific image tag.
 
-## Collection-only nokia.isam 1.2.0
+## Collection-only nokia.isam 1.2.1
 
-This branch pins the published Nokia collection release **1.2.0** (tag `1.2.0`,
-commit `c42acb459db676df481d570c395c0b66c48ed8dc`): faster refresh, topology reads and parsing, the
-additive options `sections` and `enumeration`, and write fixes for `deleted` with named
-fields (PON interfaces, equipment slots). `requirements.yml` pins the
-release tag for subsequent full rebuilds.
+This branch pins the published Nokia collection release **1.2.1** (tag `1.2.1`,
+commit `de2e7a1ff507e2637e97849125ba50c4b05c80eb`): faster reads (exact-prompt reads,
+shared refresh replies, bridge/VLAN ports without the device-wide stack, shorter device
+information) and fixes (network VLAN change on a bridge port, `deleted` with named fields
+on trap managers and alarm entries, the import with netcommon 8.2.0). `requirements.yml`
+pins the release tag for subsequent full rebuilds.
 
 `Dockerfile.collection-release` retains the tested runtime digest from tag
 `628f43b` and replaces only the Nokia collection. Other Python packages,
 collections and the SSH stack are not upgraded. The previous EE sources remain
-available at commits `254e446` (nokia.isam 1.1.0), `71cc825` (1.0.1), `1369a5b` (1.0.0)
-and `9005bca` (0.3.13).
+available at commits `3924bf2` (nokia.isam 1.2.0), `254e446` (1.1.0), `71cc825` (1.0.1),
+`1369a5b` (1.0.0) and `9005bca` (0.3.13).
 
 Use the release assets as the build context: the archive and its checksum, as
 published, and nothing else (no inventories, credentials, private captures or a
@@ -42,8 +43,8 @@ project checkout).
 
 ```sh
 BUILD_CONTEXT=$(mktemp -d)
-gh release download 1.2.0 -R jahknem/nokia.isam -D "$BUILD_CONTEXT"
-(cd "$BUILD_CONTEXT" && sha256sum --check nokia-isam-1.2.0.tar.gz.sha256)
+gh release download 1.2.1 -R jahknem/nokia.isam -D "$BUILD_CONTEXT"
+(cd "$BUILD_CONTEXT" && sha256sum --check nokia-isam-1.2.1.tar.gz.sha256)
 IMAGE="ghcr.io/blue-networks/yplay-custom-ee:$(git rev-parse --short HEAD)"
 docker build --network none -f Dockerfile.collection-release \
   -t "$IMAGE" "$BUILD_CONTEXT"
@@ -64,6 +65,18 @@ Building the image does not publish it or update AWX/NOC. Pushing and deployment
 require a separate decision and review of the collection's 1.0 upgrade notes
 (CHANGELOG, "Upgrade and validation boundary"). Do not overwrite an existing image tag or assume the major schema changes
 are safe for unchanged playbooks.
+
+### Offline validation of nokia.isam 1.2.1 (2026-11-30)
+
+Built locally from the downloaded release assets (checksum verified) with networking
+disabled, and run as UID 1000 without network, host inventory or credential mounts: Python
+packages identical to `3924bf2`, nokia.isam the only collection that differs (1.2.0 to
+1.2.1), the image labels carry version 1.2.1 and revision `de2e7a1f`, all 722 installed
+collection files match the archive's `FILES.json` checksums, all 78 module documentation
+entries, the connection documentation and the cliconf documentation (with
+`isam_exact_prompt_reads`) load. The collection imports with the bundled netcommon 8.2.0
+outside Ansible's plugin loader. Ansible Core stays 2.19.12. This records local image
+validation only, not a registry push or AWX rollout.
 
 ### Offline validation of nokia.isam 1.2.0 (2026-11-30)
 
