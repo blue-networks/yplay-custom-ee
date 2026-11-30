@@ -14,7 +14,7 @@ collections:
     source: https://galaxy.ansible.com
   - name: https://github.com/jahknem/nokia.isam.git
     type: git
-    # Published release 1.2.2 (tag 1.2.2, commit e6f43387).
-    version: "1.2.2"
+    # Published release 1.3.1 (tag 1.3.1, commit 1b079108).
+    version: "1.3.1"
   - name: netbox.netbox
     version: "3.14.0"
