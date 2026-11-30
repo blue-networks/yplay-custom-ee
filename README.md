@@ -22,10 +22,10 @@ After publishing, update the AWX Execution Environment image to the new tag. The
 Yplay Customer Reconcile v2 templates use the registered Yplay EE, which is
 currently pinned to a commit-specific image tag.
 
-## Collection-only nokia.isam 1.2.1
+## Collection-only nokia.isam 1.2.2
 
-This branch pins the published Nokia collection release **1.2.1** (tag `1.2.1`,
-commit `de2e7a1ff507e2637e97849125ba50c4b05c80eb`): faster reads (exact-prompt reads,
+This branch pins the published Nokia collection release **1.2.2** (tag `1.2.2`,
+commit `e6f433870dbba04a4234d1c0805fbc6b08c7b76e`; 1.2.1 plus the fix for reads that enter a CLI context): faster reads (exact-prompt reads,
 shared refresh replies, bridge/VLAN ports without the device-wide stack, shorter device
 information) and fixes (network VLAN change on a bridge port, `deleted` with named fields
 on trap managers and alarm entries, the import with netcommon 8.2.0). `requirements.yml`
@@ -34,7 +34,7 @@ pins the release tag for subsequent full rebuilds.
 `Dockerfile.collection-release` retains the tested runtime digest from tag
 `628f43b` and replaces only the Nokia collection. Other Python packages,
 collections and the SSH stack are not upgraded. The previous EE sources remain
-available at commits `3924bf2` (nokia.isam 1.2.0), `254e446` (1.1.0), `71cc825` (1.0.1),
+available at commits `b47cf1a` (nokia.isam 1.2.1, not rolled out), `3924bf2` (1.2.0), `254e446` (1.1.0), `71cc825` (1.0.1),
 `1369a5b` (1.0.0) and `9005bca` (0.3.13).
 
 Use the release assets as the build context: the archive and its checksum, as
@@ -43,8 +43,8 @@ project checkout).
 
 ```sh
 BUILD_CONTEXT=$(mktemp -d)
-gh release download 1.2.1 -R jahknem/nokia.isam -D "$BUILD_CONTEXT"
-(cd "$BUILD_CONTEXT" && sha256sum --check nokia-isam-1.2.1.tar.gz.sha256)
+gh release download 1.2.2 -R jahknem/nokia.isam -D "$BUILD_CONTEXT"
+(cd "$BUILD_CONTEXT" && sha256sum --check nokia-isam-1.2.2.tar.gz.sha256)
 IMAGE="ghcr.io/blue-networks/yplay-custom-ee:$(git rev-parse --short HEAD)"
 docker build --network none -f Dockerfile.collection-release \
   -t "$IMAGE" "$BUILD_CONTEXT"
@@ -65,6 +65,15 @@ Building the image does not publish it or update AWX/NOC. Pushing and deployment
 require a separate decision and review of the collection's 1.0 upgrade notes
 (CHANGELOG, "Upgrade and validation boundary"). Do not overwrite an existing image tag or assume the major schema changes
 are safe for unchanged playbooks.
+
+### Offline validation of nokia.isam 1.2.2 (2026-11-30)
+
+As for 1.2.1 below, against `b47cf1a`: Python packages identical, nokia.isam the only
+collection that differs (1.2.1 to 1.2.2), labels version 1.2.2 and revision `e6f43387`,
+722 installed files match `FILES.json`, all documentation loads. Read-only on one MSAN
+with the installed collection: the context read that failed with 1.2.1
+(`show pon interface`, 30 s command timeout) and three further reads succeed; 30 small
+reads at 0.17 s each with identical replies. Local image validation, not an AWX rollout.
 
 ### Offline validation of nokia.isam 1.2.1 (2026-11-30)
 
